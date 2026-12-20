@@ -3,6 +3,10 @@
 #include "NanoCommand.h"
 #include "Wildcard.h"
 #include "MvCommand.h"
+#include "CdCommand.h"
+#include "LsCommand.h"
+#include "PwdCommand.h"
+#include "FileCommand.h"
 
 #include <sstream>
 #include <iostream>
@@ -29,6 +33,25 @@ Shell::Shell(Context& context)
         "mv",
         std::make_unique<MvCommand>()
     );
+  registerCommand(
+    "cd",
+    std::make_unique<CdCommand>()
+);
+
+registerCommand(
+    "ls",
+    std::make_unique<LsCommand>()
+);
+
+registerCommand(
+    "pwd",
+    std::make_unique<PwdCommand>()
+);
+
+registerCommand(
+    "file",
+    std::make_unique<FileCommand>()
+);
 }
 void Shell::registerCommand(
     const std::string& name,
