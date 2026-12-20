@@ -81,6 +81,9 @@ void NanoCommand::execute(
     std::string line;
     bool save = false;
 
+    if (file != nullptr) {
+    out << file->getContent();
+}
     while (std::getline(in, line)) {
         if (line == ":wq") {
             save = true;
@@ -99,8 +102,8 @@ void NanoCommand::execute(
     }
 
     if (file != nullptr) {
-        file->append(content);
-    }
+    file->setContent(content);
+}
     else {
         file = new File();
         file->append(content);
