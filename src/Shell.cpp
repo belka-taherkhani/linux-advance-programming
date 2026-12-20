@@ -147,6 +147,24 @@ for (const std::string& arg : args) {
 }
 
 args.swap(expandedArgs);
+    if (commandName == "help") {
+        out << "Available commands:\n";
+        out << "  help  - Show available commands\n";
+        out << "  clear - Clear the terminal screen\n";
+        out << "  exit  - Exit the shell\n";
+        out << "  nano  - Edit a file\n";
+        out << "  mv    - Move or rename a file\n";
+        out << "  cd    - Change directory\n";
+        out << "  ls    - List directory contents\n";
+        out << "  pwd   - Print working directory\n";
+        out << "  file  - Show file information\n";
+        return;
+    }
+
+    if (commandName == "clear") {
+        out << "\033[2J\033[H";
+        return;
+    }
     
     auto it = commands_.find(commandName);
 
